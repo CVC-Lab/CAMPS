@@ -163,6 +163,13 @@ Install with `pip install -r requirements.txt` (CUDA build of torch required). `
 - **Contents:** the residual of a dense system solved with a low-rank approximation of its matrix next to its bound, and the flux error, pressure error, and mass imbalance of a mixed Darcy system. No timings
 - **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
 
+## `results_gpus/` (four datacenter GPUs)
+
+- **Regenerate:** the commands of the files with the same names in `results/`, at commit `b44dc2de32fb`, with `CAMPS_RESULTS_DIR` set to a new folder
+- **Used in:** Section 5 and the supplement's sections on the datacenter GPUs and on the comparison of the experiments
+- **Contents:** `ls6_a100` (NVIDIA A100-PCIE-40GB, Lonestar6), `modal_a100` (A100-SXM4-40GB), `modal_h100` (H100 80GB HBM3), and `modal_b200` (B200). Each GPU ran each experiment once
+- **Environment:** torch 2.11.0+cu128, Python 3.11. Each file records its GPU, driver, and backend flags
+
 ## Tuning grids (f3r.json)
 
 From `experiments/run_experiments.py`: `F3R_GRID` = m2 in {10,20,30} x m3 in {5,10} x sweeps in {2,4}; `HYBRID_GRID` = {(m3=5, mid_maxiter=15), (5,10), (8,10)}; `IRTOP_GRID` = m2 in {10,15,20} x m3 in {5,8}, sweeps=2; `HIER_GRID` = four configurations listed in the script. Each candidate is run once (1 warmup, 2 timed) and the fastest converged configuration is kept, identically for every method.

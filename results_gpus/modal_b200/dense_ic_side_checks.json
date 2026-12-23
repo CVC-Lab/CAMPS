@@ -1,0 +1,176 @@
+{
+ "1e+04": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 0,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 2.248270322850093e-14,
+   "fwd": 6.460232012414926e-12,
+   "bn": 6.903447276316348e-16,
+   "bc": 3.5062642297810985e-15,
+   "solve_ms": 0.5464440000650939,
+   "setup_ms": 6.129253000153767
+  },
+  "fallback_damped_rho0.9": {
+   "converged": true,
+   "status": "success",
+   "corrections": 3,
+   "solve_ms": 3.357273000119676,
+   "setup_ms": 11.647322000044369,
+   "rel_res": 1.7918151917320058e-11,
+   "fwd": 2.5520339733565066e-09,
+   "bn": 4.833043957339654e-13,
+   "bc": 2.333603518132049e-12,
+   "accepted": 3,
+   "rejected": 0,
+   "eta_hat_median": 0.0008912754851527231
+  }
+ },
+ "1e+06": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 0,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 1.8793667966171142e-14,
+   "fwd": 3.2563536981942035e-10,
+   "bn": 4.877588434873829e-16,
+   "bc": 2.5070685160080453e-15,
+   "solve_ms": 0.5473539999911736,
+   "setup_ms": 6.09380300011253
+  },
+  "fallback_damped_rho0.9": {
+   "converged": true,
+   "status": "success",
+   "corrections": 5,
+   "solve_ms": 5.565179000086573,
+   "setup_ms": 11.737731000039275,
+   "rel_res": 3.662407956837408e-11,
+   "fwd": 2.428749844621869e-07,
+   "bn": 9.90819821093966e-13,
+   "bc": 4.830402702533914e-12,
+   "accepted": 5,
+   "rejected": 0,
+   "eta_hat_median": 0.037190835776638856
+  }
+ },
+ "1e+07": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 0,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 1.2575712367904859e-14,
+   "fwd": 2.05334013085252e-09,
+   "bn": 4.488292776765067e-16,
+   "bc": 2.5187020869477107e-15,
+   "solve_ms": 0.5443439999908151,
+   "setup_ms": 6.166302000110591
+  },
+  "fallback_damped_rho0.9": {
+   "converged": true,
+   "status": "success",
+   "corrections": 11,
+   "solve_ms": 11.995489000128146,
+   "setup_ms": 11.777181000070414,
+   "rel_res": 4.0593801108088546e-11,
+   "fwd": 2.7003901068400935e-06,
+   "bn": 1.003936741205757e-12,
+   "bc": 4.811769871967787e-12,
+   "accepted": 11,
+   "rejected": 0,
+   "eta_hat_median": 0.27225125208272233
+  }
+ },
+ "1e+08": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 0,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 1.3256232488217777e-14,
+   "fwd": 1.6979645625025314e-08,
+   "bn": 4.657777766128025e-16,
+   "bc": 2.248625686102644e-15,
+   "solve_ms": 0.5462740000439226,
+   "setup_ms": 6.082752999873264
+  },
+  "fallback_damped_rho0.9": {
+   "converged": true,
+   "status": "success",
+   "corrections": 3,
+   "solve_ms": 2.9877179999857617,
+   "setup_ms": 11.515804000055141,
+   "rel_res": 3.991976899365352e-13,
+   "fwd": 2.5392825139135676e-07,
+   "bn": 8.933122859949738e-15,
+   "bc": 4.421434512892678e-14,
+   "accepted": 2,
+   "rejected": 1,
+   "eta_hat_median": 0.000200229066469804
+  }
+ },
+ "1e+10": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 0,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 9.696754793644173e-15,
+   "fwd": 1.0669833992154978e-06,
+   "bn": 2.193880557859322e-16,
+   "bc": 1.3347932414596701e-15,
+   "solve_ms": 0.5406140001014137,
+   "setup_ms": 6.094573999916975
+  },
+  "fallback_damped_rho0.9": {
+   "converged": true,
+   "status": "success",
+   "corrections": 3,
+   "solve_ms": 2.9592880000564037,
+   "setup_ms": 11.457844000005935,
+   "rel_res": 2.213376528692624e-12,
+   "fwd": 0.0001125755124746357,
+   "bn": 4.7518315571368485e-14,
+   "bc": 3.156416631858676e-13,
+   "accepted": 2,
+   "rejected": 1,
+   "eta_hat_median": 0.0012214182525886717
+  }
+ },
+ "1e+12": {
+  "boosted_pivots_LU32": 0,
+  "boosted_pivots_LU64": 278,
+  "lu64_noboost": {
+   "converged": true,
+   "rel_res": 1.2444417733333013e-14,
+   "fwd": 0.00011057900507057215,
+   "bn": 2.8453831551056467e-16,
+   "bc": 1.671417334899105e-15,
+   "solve_ms": 0.5424440000751929,
+   "setup_ms": 6.15724199997203
+  },
+  "fallback_damped_rho0.9": {
+   "converged": false,
+   "status": "rejected",
+   "corrections": 4,
+   "solve_ms": 3.7475189999440772,
+   "setup_ms": 11.779470999954356,
+   "rel_res": 2.8470496105994026e-06,
+   "fwd": 3752.5780903701957,
+   "bn": 4.211493298044548e-11,
+   "bc": 2.584174725088266e-10,
+   "accepted": 2,
+   "rejected": 2,
+   "eta_hat_median": 0.4746628846645699
+  }
+ },
+ "environment": {
+  "backend_flags": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false,
+   "cuda.matmul.allow_fp16_reduced_precision_reduction": false,
+   "cuda.matmul.allow_bf16_reduced_precision_reduction": false,
+   "float32_matmul_precision": "highest"
+  },
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA B200",
+  "protocol": "warmup=3, reps=15, tau=1e-10"
+ }
+}
