@@ -149,6 +149,7 @@ has the setup script and Slurm jobs to run it on a TACC system.
 - `results/` has the archived JSON results, each with its full environment
   record.
 - `results_ls6_a100/` has the A100 verification run.
+- `results_gpus/` has the runs on four datacenter GPUs that the paper reports.
 - `docs/` has tables and figures generated from the results.
 
 ## Citation

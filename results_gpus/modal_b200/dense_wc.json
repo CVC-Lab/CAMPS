@@ -1,0 +1,1330 @@
+{
+ "experiment": "dense_wc",
+ "environment": {
+  "gpu": "NVIDIA B200",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.11.18",
+  "backend_flags": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false,
+   "cuda.matmul.allow_fp16_reduced_precision_reduction": false,
+   "cuda.matmul.allow_bf16_reduced_precision_reduction": false,
+   "float32_matmul_precision": "highest"
+  },
+  "driver": "620.70.10, 183359 MiB"
+ },
+ "records": [
+  {
+   "method": "LU64 (direct)",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 4.27383781386325e-14,
+   "abs_residual": 1.4818722259841985e-14,
+   "forward_error": 2.708366368963263e-13,
+   "backward_error_normwise": 1.3386993826890639e-15,
+   "backward_error_componentwise": 6.7197444692546525e-15,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 6.168868999992583,
+    "q1": 6.124968999998259,
+    "q3": 6.401385999993181,
+    "iqr": 0.27641699999492175,
+    "mean": 6.231741333328007,
+    "std": 0.12128832643973816,
+    "min": 6.124968999998259,
+    "max": 6.401385999993181,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 0.5491349999999784,
+    "q1": 0.5479049999905783,
+    "q3": 0.5524049999934277,
+    "iqr": 0.004500000002849447,
+    "mean": 0.5514332000008911,
+    "std": 0.006098674383576512,
+    "min": 0.5443849999977601,
+    "max": 0.5685750000026246,
+    "n": 15
+   },
+   "total_ms_median": 6.718003999992561,
+   "matvecs": {
+    "fp64": {
+     "matvec": 1,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "LU64": 33554432
+    },
+    "analytic_total_MiB": 64.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.078125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "harness_wall_s": 0.4751074990000035
+  },
+  {
+   "method": "FGMRES64(LU64)",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 4.2413336061743573e-14,
+   "abs_residual": 1.4706020082783346e-14,
+   "forward_error": 2.580170398506859e-13,
+   "backward_error_normwise": 1.2398906187288445e-15,
+   "backward_error_componentwise": 6.014680770359648e-15,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 6.157438000002458,
+    "q1": 6.13762900000836,
+    "q3": 6.18178800000635,
+    "iqr": 0.04415899999798967,
+    "mean": 6.158951666672389,
+    "std": 0.018059581211393193,
+    "min": 6.13762900000836,
+    "max": 6.18178800000635,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 1.0074799999983952,
+    "q1": 1.0025100000063958,
+    "q3": 1.0198500000058175,
+    "iqr": 0.017339999999421707,
+    "mean": 1.0119012000018301,
+    "std": 0.014663659892967907,
+    "min": 0.9948099999945725,
+    "max": 1.0479300000127978,
+    "n": 15
+   },
+   "total_ms_median": 7.164918000000853,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "LU64": 33554432,
+     "basis64": 671744
+    },
+    "analytic_total_MiB": 64.640625,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.7861328125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    0.346731039062217,
+    0.346731039062217,
+    1.4702897313478565e-14,
+    1.4706020082783346e-14
+   ],
+   "harness_wall_s": 0.20431459099999927
+  },
+  {
+   "method": "IR64<-32[LU32] (plain IR)",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 6.456907229848361e-14,
+   "abs_residual": 2.238810152933663e-14,
+   "forward_error": 2.2763304006184005e-13,
+   "backward_error_normwise": 1.864616997317082e-15,
+   "backward_error_componentwise": 9.498239963983008e-15,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 5.460014999997043,
+    "q1": 5.410355999998728,
+    "q3": 5.57765400000676,
+    "iqr": 0.16729800000803152,
+    "mean": 5.482675000000843,
+    "std": 0.07015345988997275,
+    "min": 5.410355999998728,
+    "max": 5.57765400000676,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 3.016879000000472,
+    "q1": 3.0024399999888374,
+    "q3": 3.038609000000747,
+    "iqr": 0.0361690000119097,
+    "mean": 3.016483133332789,
+    "std": 0.030031470644872712,
+    "min": 2.9506000000054655,
+    "max": 3.0665299999981244,
+    "n": 15
+   },
+   "total_ms_median": 8.476893999997515,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 3,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "A32": 16777216,
+     "LU32": 16777216
+    },
+    "analytic_total_MiB": 64.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.15478515625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 4.028184944425028e-05,
+     "eta_hat_max": 6.948647840071349e-05,
+     "eta_hat_min": 2.306826026919481e-05
+    }
+   },
+   "outer_residual_history": [
+    0.346731039062217,
+    7.998481852495574e-06,
+    5.557863364819324e-10,
+    2.238810152933663e-14
+   ],
+   "harness_wall_s": 0.3222180750000092
+  },
+  {
+   "method": "FGMRES64[IR64<-32[LU32]]",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 4.187010631216885e-16,
+   "abs_residual": 1.4517665467263794e-16,
+   "forward_error": 4.642624469408373e-15,
+   "backward_error_normwise": 1.1155828189075902e-17,
+   "backward_error_componentwise": 5.444417294904309e-17,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 5.413585999988868,
+    "q1": 5.389095999987603,
+    "q3": 5.452714999989894,
+    "iqr": 0.0636190000022907,
+    "mean": 5.418465666655455,
+    "std": 0.026200542620406626,
+    "min": 5.389095999987603,
+    "max": 5.452714999989894,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 4.901860999993346,
+    "q1": 4.890201000009142,
+    "q3": 4.941150999997035,
+    "iqr": 0.050949999987892625,
+    "mean": 4.918534266667507,
+    "std": 0.03961968204959959,
+    "min": 4.8863110000070265,
+    "max": 5.008220000007668,
+    "n": 15
+   },
+   "total_ms_median": 10.315446999982214,
+   "matvecs": {
+    "fp64": {
+     "matvec": 13,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 4,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "A32": 16777216,
+     "LU32": 16777216,
+     "basis64": 671744
+    },
+    "analytic_total_MiB": 64.640625,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.83349609375
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 2,
+     "corrections": 4,
+     "accepted": 4,
+     "rejected": 0,
+     "eta_hat_median": 3.754518078868015e-05,
+     "eta_hat_max": 6.886734449712214e-05,
+     "eta_hat_min": 2.3658424463905555e-05
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.346731039062217,
+    0.346731039062217,
+    5.648904576144091e-10,
+    2.1663666450081447e-17,
+    1.4517665467263794e-16
+   ],
+   "harness_wall_s": 0.1249306520000033
+  },
+  {
+   "method": "FGMRES64[IR64<-32[FGMRES32[IR32<-16[INV16]]]]",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.7779788906544706e-11,
+   "abs_residual": 9.632115072495294e-12,
+   "forward_error": 4.179033984381501e-11,
+   "backward_error_normwise": 6.958224716364637e-13,
+   "backward_error_componentwise": 3.602897770158999e-12,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 8.065969999989875,
+    "q1": 8.034409000003961,
+    "q3": 8.0849990000047,
+    "iqr": 0.050590000000738655,
+    "mean": 8.061792666666179,
+    "std": 0.02086343867936812,
+    "min": 8.034409000003961,
+    "max": 8.0849990000047,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 4.803401999993184,
+    "q1": 4.793321999997602,
+    "q3": 4.828111999998441,
+    "iqr": 0.03479000000083943,
+    "mean": 4.8093899999988325,
+    "std": 0.020195761733825545,
+    "min": 4.779902999999308,
+    "max": 4.854401999992319,
+    "n": 15
+   },
+   "total_ms_median": 12.86937199998306,
+   "matvecs": {
+    "fp64": {
+     "matvec": 8,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 16,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 4,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "A32": 16777216,
+     "A16": 8388608,
+     "B16": 8388608,
+     "basis64": 671744,
+     "basis32": 172032
+    },
+    "analytic_total_MiB": 64.8046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 1.0283203125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "inverse computed in FP64 during setup, stored+applied in half (tensor-core matmul, FP32 accumulate; no half LU exists in cuSOLVER)",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 2,
+     "accepted": 2,
+     "rejected": 0,
+     "eta_hat_median": 5.280255526904069e-06,
+     "eta_hat_max": 5.392234205194785e-06,
+     "eta_hat_min": 5.168276848613353e-06
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.346731039062217,
+    0.346731039062217,
+    9.63211549229472e-12,
+    9.632115072495294e-12
+   ],
+   "harness_wall_s": 0.4075232289999917
+  },
+  {
+   "method": "FGMRES64[IR64<-32[FGMRES32[IR32<-b16[INVb16]]]]",
+   "problem": "dense-nonsym-n2048-k1e+02",
+   "n": 2048,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.814809999783459e-13,
+   "abs_residual": 9.759819959876374e-14,
+   "forward_error": 3.057628770129247e-12,
+   "backward_error_normwise": 6.519784731645293e-15,
+   "backward_error_componentwise": 3.23384763228095e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 8.03125900000623,
+    "q1": 8.01912999999388,
+    "q3": 8.04325999999378,
+    "iqr": 0.024129999999900065,
+    "mean": 8.031216333331296,
+    "std": 0.00985107744809865,
+    "min": 8.01912999999388,
+    "max": 8.04325999999378,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 8.190777999999455,
+    "q1": 8.146378999995818,
+    "q3": 8.264897000003657,
+    "iqr": 0.11851800000783896,
+    "mean": 8.19972140000118,
+    "std": 0.06865753737562358,
+    "min": 8.071520000001442,
+    "max": 8.34044699999481,
+    "n": 15
+   },
+   "total_ms_median": 16.222037000005685,
+   "matvecs": {
+    "fp64": {
+     "matvec": 8,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "bf16": {
+     "matvec": 8,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 33554432,
+     "A32": 16777216,
+     "Ab16": 8388608,
+     "Bb16": 8388608,
+     "basis64": 671744,
+     "basis32": 172032
+    },
+    "analytic_total_MiB": 64.8046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 1.05859375
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "inverse computed in FP64 during setup, stored+applied in half (tensor-core matmul, FP32 accumulate; no half LU exists in cuSOLVER)",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 2,
+     "accepted": 2,
+     "rejected": 0,
+     "eta_hat_median": 7.637887642531546e-07,
+     "eta_hat_max": 1.3132089389879439e-06,
+     "eta_hat_min": 2.1436858951836537e-07
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.346731039062217,
+    0.346731039062217,
+    9.760155444659914e-14,
+    9.759819959876374e-14
+   ],
+   "harness_wall_s": 0.42490555500000937
+  },
+  {
+   "method": "LU64 (direct)",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 9.956172059480646e-14,
+   "abs_residual": 3.1346115035426455e-14,
+   "forward_error": 5.882090985349779e-13,
+   "backward_error_normwise": 2.2092512473790463e-15,
+   "backward_error_componentwise": 1.1218679703234741e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 16.517724999999928,
+    "q1": 16.489616000001206,
+    "q3": 16.56790500000227,
+    "iqr": 0.07828900000106387,
+    "mean": 16.525082000001134,
+    "std": 0.032381949365399676,
+    "min": 16.489616000001206,
+    "max": 16.56790500000227,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 1.1597080000029791,
+    "q1": 1.158298999996532,
+    "q3": 1.1611679999958824,
+    "iqr": 0.002868999999350308,
+    "mean": 1.1592784666675016,
+    "std": 0.00308743543845892,
+    "min": 1.1540290000056075,
+    "max": 1.165109000012876,
+    "n": 15
+   },
+   "total_ms_median": 17.677433000002907,
+   "matvecs": {
+    "fp64": {
+     "matvec": 1,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "LU64": 134217728
+    },
+    "analytic_total_MiB": 256.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.15625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "harness_wall_s": 0.10877678600000706
+  },
+  {
+   "method": "FGMRES64(LU64)",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.0983350938105049e-13,
+   "abs_residual": 3.4580095635496606e-14,
+   "forward_error": 6.019901720363556e-13,
+   "backward_error_normwise": 2.286020595743755e-15,
+   "backward_error_componentwise": 1.1264927871973588e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 16.471824999996443,
+    "q1": 16.463176000002022,
+    "q3": 16.480185999995456,
+    "iqr": 0.017009999993433667,
+    "mean": 16.471728999997975,
+    "std": 0.006944635192911283,
+    "min": 16.463176000002022,
+    "max": 16.480185999995456,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 1.714262999996663,
+    "q1": 1.7103330000054484,
+    "q3": 1.7239729999971587,
+    "iqr": 0.013639999991710283,
+    "mean": 1.7174516000001934,
+    "std": 0.008745446174225242,
+    "min": 1.7088829999920563,
+    "max": 1.739921999998728,
+    "n": 15
+   },
+   "total_ms_median": 18.186087999993106,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "LU64": 134217728,
+     "basis64": 1343488
+    },
+    "analytic_total_MiB": 257.28125,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 1.5673828125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    0.31484103376435213,
+    0.31484103376435213,
+    3.4584048086362005e-14,
+    3.4580095635496606e-14
+   ],
+   "harness_wall_s": 0.11779464600000722
+  },
+  {
+   "method": "IR64<-32[LU32] (plain IR)",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 8.409747080985499e-13,
+   "abs_residual": 2.6477334646742175e-13,
+   "forward_error": 2.6088943973147087e-12,
+   "backward_error_normwise": 1.7920971692279535e-14,
+   "backward_error_componentwise": 9.507843336098514e-14,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 14.321647000002713,
+    "q1": 14.316277000006039,
+    "q3": 14.39032700000098,
+    "iqr": 0.07404999999494066,
+    "mean": 14.342750333336577,
+    "std": 0.033713139210727314,
+    "min": 14.316277000006039,
+    "max": 14.39032700000098,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 4.650392999991482,
+    "q1": 4.642473000004088,
+    "q3": 4.664514000012332,
+    "iqr": 0.022041000008243827,
+    "mean": 4.652767066666759,
+    "std": 0.016244465033727153,
+    "min": 4.625344000004361,
+    "max": 4.6836940000076766,
+    "n": 15
+   },
+   "total_ms_median": 18.972039999994195,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 3,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "A32": 67108864,
+     "LU32": 67108864
+    },
+    "analytic_total_MiB": 256.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.30322265625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 7.733489658694469e-05,
+     "eta_hat_max": 0.00018549810402448171,
+     "eta_hat_min": 5.862298800978937e-05
+    }
+   },
+   "outer_residual_history": [
+    0.31484103376435213,
+    1.8456922147357305e-05,
+    3.423724064462246e-09,
+    2.6477334646742175e-13
+   ],
+   "harness_wall_s": 0.23775548099999355
+  },
+  {
+   "method": "FGMRES64[IR64<-32[LU32]]",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 9.232732133630664e-13,
+   "abs_residual": 2.906842929421631e-13,
+   "forward_error": 2.8376053282197155e-12,
+   "backward_error_normwise": 1.905626443661436e-14,
+   "backward_error_componentwise": 9.92671923638745e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 14.284677999995665,
+    "q1": 14.26536799999667,
+    "q3": 14.292627000003222,
+    "iqr": 0.027259000006552014,
+    "mean": 14.280890999998519,
+    "std": 0.011446085126164027,
+    "min": 14.26536799999667,
+    "max": 14.292627000003222,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 5.281277999998224,
+    "q1": 5.264908000000901,
+    "q3": 5.303807999993637,
+    "iqr": 0.03889999999273641,
+    "mean": 5.281371466667413,
+    "std": 0.034597463672841736,
+    "min": 5.223198000010143,
+    "max": 5.351165999996965,
+    "n": 15
+   },
+   "total_ms_median": 19.56595599999389,
+   "matvecs": {
+    "fp64": {
+     "matvec": 9,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 3,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "A32": 67108864,
+     "LU32": 67108864,
+     "basis64": 1343488
+    },
+    "analytic_total_MiB": 257.28125,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 1.62890625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 9.111486508895155e-05,
+     "eta_hat_max": 0.0001746022417025387,
+     "eta_hat_min": 5.8046262764173504e-05
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.31484103376435213,
+    0.31484103376435213,
+    2.906813098422412e-13,
+    2.906842929421631e-13
+   ],
+   "harness_wall_s": 0.17448479899999825
+  },
+  {
+   "method": "FGMRES64[IR64<-32[FGMRES32[IR32<-16[INV16]]]]",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.7277310539212578e-11,
+   "abs_residual": 8.588016648476946e-12,
+   "forward_error": 4.3064530698345257e-11,
+   "backward_error_normwise": 4.509618368976845e-13,
+   "backward_error_componentwise": 2.326719097027286e-12,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 24.81246199999987,
+    "q1": 24.802692999998044,
+    "q3": 24.83179200000052,
+    "iqr": 0.029099000002474895,
+    "mean": 24.81564899999948,
+    "std": 0.012091475703545232,
+    "min": 24.802692999998044,
+    "max": 24.83179200000052,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 5.351966999995739,
+    "q1": 5.329836999990789,
+    "q3": 5.375596999996901,
+    "iqr": 0.04576000000611202,
+    "mean": 5.35290526666472,
+    "std": 0.03254162214961483,
+    "min": 5.288946999996824,
+    "max": 5.426905999996734,
+    "n": 15
+   },
+   "total_ms_median": 30.164428999995607,
+   "matvecs": {
+    "fp64": {
+     "matvec": 8,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 16,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 4,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "A32": 67108864,
+     "A16": 33554432,
+     "B16": 33554432,
+     "basis64": 1343488,
+     "basis32": 344064
+    },
+    "analytic_total_MiB": 257.609375,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 2.0458984375
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "inverse computed in FP64 during setup, stored+applied in half (tensor-core matmul, FP32 accumulate; no half LU exists in cuSOLVER)",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 2,
+     "accepted": 2,
+     "rejected": 0,
+     "eta_hat_median": 5.224362498516901e-06,
+     "eta_hat_max": 5.330373197911219e-06,
+     "eta_hat_min": 5.118351799122583e-06
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.31484103376435213,
+    0.31484103376435213,
+    8.588016668803963e-12,
+    8.588016648476946e-12
+   ],
+   "harness_wall_s": 0.23286905499999477
+  },
+  {
+   "method": "FGMRES64[IR64<-32[FGMRES32[IR32<-b16[INVb16]]]]",
+   "problem": "dense-nonsym-n4096-k1e+02",
+   "n": 4096,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 9.656934498793026e-13,
+   "abs_residual": 3.040399240594632e-13,
+   "forward_error": 1.0292544930281155e-11,
+   "backward_error_normwise": 1.713784310161037e-14,
+   "backward_error_componentwise": 8.83889345558065e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 24.834402000010414,
+    "q1": 24.795892000000208,
+    "q3": 24.84878200000651,
+    "iqr": 0.0528900000063004,
+    "mean": 24.826358666672377,
+    "std": 0.022328747293667517,
+    "min": 24.795892000000208,
+    "max": 24.84878200000651,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 8.7410719999923,
+    "q1": 8.726903000010111,
+    "q3": 8.774822000006566,
+    "iqr": 0.04791899999645466,
+    "mean": 8.842890266667306,
+    "std": 0.3361957297304252,
+    "min": 8.71322300000088,
+    "max": 10.092919000001643,
+    "n": 15
+   },
+   "total_ms_median": 33.575474000002714,
+   "matvecs": {
+    "fp64": {
+     "matvec": 8,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "bf16": {
+     "matvec": 8,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 134217728,
+     "A32": 67108864,
+     "Ab16": 33554432,
+     "Bb16": 33554432,
+     "basis64": 1343488,
+     "basis32": 344064
+    },
+    "analytic_total_MiB": 257.609375,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 2.099609375
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "inverse computed in FP64 during setup, stored+applied in half (tensor-core matmul, FP32 accumulate; no half LU exists in cuSOLVER)",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 2,
+     "accepted": 2,
+     "rejected": 0,
+     "eta_hat_median": 1.6505524353741906e-06,
+     "eta_hat_max": 2.97660678903088e-06,
+     "eta_hat_min": 3.2449808171750144e-07
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.31484103376435213,
+    0.31484103376435213,
+    3.040411694099445e-13,
+    3.040399240594632e-13
+   ],
+   "harness_wall_s": 0.37648803100000805
+  },
+  {
+   "method": "LU64 (direct)",
+   "problem": "dense-nonsym-n8192-k1e+02",
+   "n": 8192,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.849581455383012e-13,
+   "abs_residual": 9.486482263508385e-14,
+   "forward_error": 1.6639336241375312e-12,
+   "backward_error_normwise": 4.703520717787669e-15,
+   "backward_error_componentwise": 2.2600609727870087e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 47.5849940000046,
+    "q1": 47.503245999990895,
+    "q3": 47.60684500000423,
+    "iqr": 0.10359900001333244,
+    "mean": 47.56502833333324,
+    "std": 0.044588182927501156,
+    "min": 47.503245999990895,
+    "max": 47.60684500000423,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 2.3179669999962016,
+    "q1": 2.3167169999993575,
+    "q3": 2.3215169999986074,
+    "iqr": 0.004799999999249849,
+    "mean": 2.3191789333329402,
+    "std": 0.003726211345008927,
+    "min": 2.3137769999976854,
+    "max": 2.3298269999969534,
+    "n": 15
+   },
+   "total_ms_median": 49.9029610000008,
+   "matvecs": {
+    "fp64": {
+     "matvec": 1,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 536870912,
+     "LU64": 536870912
+    },
+    "analytic_total_MiB": 1024.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.3125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "harness_wall_s": 0.28730532000000153
+  },
+  {
+   "method": "FGMRES64(LU64)",
+   "problem": "dense-nonsym-n8192-k1e+02",
+   "n": 8192,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.998964592650403e-13,
+   "abs_residual": 9.983790553986388e-14,
+   "forward_error": 1.6397254510453383e-12,
+   "backward_error_normwise": 5.162221249245484e-15,
+   "backward_error_componentwise": 2.5516460420663424e-14,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 47.46592600000099,
+    "q1": 47.418297000007215,
+    "q3": 47.485375000007934,
+    "iqr": 0.06707800000071984,
+    "mean": 47.45653266667205,
+    "std": 0.02817848534249293,
+    "min": 47.418297000007215,
+    "max": 47.485375000007934,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 3.2771070000023883,
+    "q1": 3.273856999996383,
+    "q3": 3.288996999998517,
+    "iqr": 0.015140000002134002,
+    "mean": 3.280669199998935,
+    "std": 0.011220192184228466,
+    "min": 3.260678000003736,
+    "max": 3.303806999994663,
+    "n": 15
+   },
+   "total_ms_median": 50.74303300000338,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 536870912,
+     "LU64": 536870912,
+     "basis64": 2686976
+    },
+    "analytic_total_MiB": 1026.5625,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 3.1298828125
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    0.33290791690084565,
+    0.33290791690084565,
+    9.983835351429094e-14,
+    9.983790553986388e-14
+   ],
+   "harness_wall_s": 0.30376037700000325
+  },
+  {
+   "method": "IR64<-32[LU32] (plain IR)",
+   "problem": "dense-nonsym-n8192-k1e+02",
+   "n": 8192,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.1905007107201739e-11,
+   "abs_residual": 3.963271116748293e-12,
+   "forward_error": 3.5212528372857625e-11,
+   "backward_error_normwise": 1.9005250156068202e-13,
+   "backward_error_componentwise": 9.197426063293645e-13,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 38.77147299999706,
+    "q1": 38.77081299999929,
+    "q3": 38.78100300001108,
+    "iqr": 0.01019000001178938,
+    "mean": 38.77442966666914,
+    "std": 0.004655851760056824,
+    "min": 38.77081299999929,
+    "max": 38.78100300001108,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 8.01221000000396,
+    "q1": 7.975221000009469,
+    "q3": 8.063719999995556,
+    "iqr": 0.08849899998608635,
+    "mean": 8.014294066667086,
+    "std": 0.0529904826403509,
+    "min": 7.928261000003545,
+    "max": 8.09729999998865,
+    "n": 15
+   },
+   "total_ms_median": 46.78368300000102,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 3,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 536870912,
+     "A32": 268435456,
+     "LU32": 268435456
+    },
+    "analytic_total_MiB": 1024.0,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 0.60009765625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 0.00017151430586791585,
+     "eta_hat_max": 0.0004459962276251429,
+     "eta_hat_min": 0.00015563172231503882
+    }
+   },
+   "outer_residual_history": [
+    0.33290791690084565,
+    5.181103247959043e-05,
+    2.3107525035261087e-08,
+    3.963271116748293e-12
+   ],
+   "harness_wall_s": 0.3575817199999989
+  },
+  {
+   "method": "FGMRES64[IR64<-32[LU32]]",
+   "problem": "dense-nonsym-n8192-k1e+02",
+   "n": 8192,
+   "problem_meta": {
+    "kappa": 100.0,
+    "symmetric": false,
+    "sigma_max": 1.0,
+    "sigma_min": 0.01
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.192618186539635e-11,
+   "abs_residual": 3.970320361389741e-12,
+   "forward_error": 3.581662307872166e-11,
+   "backward_error_normwise": 1.7930921352577088e-13,
+   "backward_error_componentwise": 8.831390749582304e-13,
+   "outer_iterations": 1,
+   "setup_ms": {
+    "median": 38.59245499999986,
+    "q1": 38.579114000000914,
+    "q3": 38.59895499999766,
+    "iqr": 0.019840999996745268,
+    "mean": 38.590174666666144,
+    "std": 0.008258985422045928,
+    "min": 38.579114000000914,
+    "max": 38.59895499999766,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 9.094978999996783,
+    "q1": 9.073810000003846,
+    "q3": 9.104598999996938,
+    "iqr": 0.030788999993092148,
+    "mean": 9.095067800000342,
+    "std": 0.020181365035140373,
+    "min": 9.065199000005464,
+    "max": 9.143238999996584,
+    "n": 15
+   },
+   "total_ms_median": 47.68743399999664,
+   "matvecs": {
+    "fp64": {
+     "matvec": 9,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 3,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64": 536870912,
+     "A32": 268435456,
+     "LU32": 268435456,
+     "basis64": 2686976
+    },
+    "analytic_total_MiB": 1026.5625,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 3.25390625
+   },
+   "warmup": 3,
+   "reps": 15,
+   "setup_reps": 3,
+   "notes": "",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 0.00017748597032983605,
+     "eta_hat_max": 0.0004379670154245,
+     "eta_hat_min": 0.00015360608351310776
+    }
+   },
+   "zero_guard_substitutions": 0,
+   "outer_residual_history": [
+    0.33290791690084565,
+    0.33290791690084565,
+    3.970319209298457e-12,
+    3.970320361389741e-12
+   ],
+   "harness_wall_s": 0.3695186500000034
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "experiment": "rhs_error_check",
+ "environment": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+  "python": "3.11.18",
+  "backend_flags": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false,
+   "cuda.matmul.allow_fp16_reduced_precision_reduction": false,
+   "cuda.matmul.allow_bf16_reduced_precision_reduction": false,
+   "float32_matmul_precision": "highest"
+  },
+  "driver": "620.70.10, 81559 MiB"
+ },
+ "records": [
+  {
+   "problem": "dense-nonsym-n2048-k1e+04",
+   "method": "exact right-hand-side check",
+   "kappa": 10000.0,
+   "seed": 204,
+   "n": 2048,
+   "eb_rel": 3.7134999460420197e-16,
+   "eb_over_u64": 3.3448233946470394,
+   "eb_bound_gamma_n": 6.373655792344199e-12,
+   "xs_minus_xm_rel": 2.0364234888215241e-13,
+   "norm_b": 0.23103427837104035,
+   "norm_xm": 0.9633786176910389,
+   "solves": {
+    "LU64 (direct)": {
+     "rel_residual": 2.451903662025746e-14,
+     "fwd_vs_xm": 6.3823487070676196e-12,
+     "fwd_vs_xs": 6.373435983446167e-12,
+     "residual_only_bound": 5.88007438393345e-11
+    }
+   }
+  },
+  {
+   "problem": "dense-nonsym-n2048-k1e+08",
+   "method": "exact right-hand-side check",
+   "kappa": 100000000.0,
+   "seed": 208,
+   "n": 2048,
+   "eb_rel": 3.938161155839341e-16,
+   "eb_over_u64": 3.5471802227926035,
+   "eb_bound_gamma_n": 6.8495005155090994e-12,
+   "xs_minus_xm_rel": 1.0357159163843977e-09,
+   "norm_b": 0.16060198042577473,
+   "norm_xm": 1.0053601077831444,
+   "solves": {
+    "LU64 (direct)": {
+     "rel_residual": 1.321580786733155e-14,
+     "fwd_vs_xm": 1.7166693368631752e-08,
+     "fwd_vs_xs": 1.695735914153262e-08,
+     "residual_only_bound": 2.1111688239750607e-07
+    }
+   }
+  },
+  {
+   "problem": "dense-nonsym-n2048-k1e+10",
+   "method": "exact right-hand-side check",
+   "kappa": 10000000000.0,
+   "seed": 210,
+   "n": 2048,
+   "eb_rel": 3.8173926090015735e-16,
+   "eb_over_u64": 3.4384015862852744,
+   "eb_bound_gamma_n": 6.566323177796559e-12,
+   "xs_minus_xm_rel": 8.651638778457494e-08,
+   "norm_b": 0.15020161189668668,
+   "norm_xm": 1.0092980075438396,
+   "solves": {
+    "LU64 (direct)": {
+     "rel_residual": 1.0250354496519866e-14,
+     "fwd_vs_xm": 9.247389365305816e-07,
+     "fwd_vs_xs": 9.33298862503837e-07,
+     "residual_only_bound": 1.5254362501283941e-05
+    },
+    "IR64<-32[LU32 | LU64 fallback]": {
+     "rel_residual": 3.6184458137074087e-13,
+     "fwd_vs_xm": 1.926234563798376e-05,
+     "fwd_vs_xs": 1.9255486851700116e-05,
+     "residual_only_bound": 0.0005384895142142284
+    }
+   }
+  },
+  {
+   "problem": "dense-nonsym-n2048-k1e+12",
+   "method": "exact right-hand-side check",
+   "kappa": 1000000000000.0,
+   "seed": 212,
+   "n": 2048,
+   "eb_rel": 3.6087472055131105e-16,
+   "eb_over_u64": 3.2504705140046326,
+   "eb_bound_gamma_n": 6.245592212546708e-12,
+   "xs_minus_xm_rel": 7.079055395662944e-06,
+   "norm_b": 0.1409142851077339,
+   "norm_xm": 0.992228890259787,
+   "solves": {
+    "LU64 (direct)": {
+     "rel_residual": 1.2681111061651442e-14,
+     "fwd_vs_xm": 0.00011725478799907793,
+     "fwd_vs_xs": 0.00011689782299315507,
+     "residual_only_bound": 0.0018009450411754563
+    },
+    "IR64<-32[LU32 | LU64 fallback]": {
+     "rel_residual": 5.770561620573302e-13,
+     "fwd_vs_xm": 0.0024289626433390563,
+     "fwd_vs_xs": 0.0024272818123022843,
+     "residual_only_bound": 0.0819523169921319
+    }
+   }
+  }
+ ],
+ "note": "exact right-hand-side construction error and forward errors against both reference vectors; no timings"
+}
