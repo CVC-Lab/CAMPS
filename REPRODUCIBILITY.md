@@ -139,6 +139,15 @@ Install with `pip install -r requirements.txt` (CUDA build of torch required). `
 - **Note:** tests R' <= eta_hat R + f(g) on every attempt with true and computed residuals, and the leaf rounding constant on the solver's own inputs. No timings
 - **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
 
+## `matched_controls.json`, `matched_controls_large.json`, `product_times.json`
+
+- **Regenerate:** `python -m experiments.matched_controls --reps 10`, `python -m experiments.matched_controls --main --cases 64:20,96:20,128:20 --reps 7 --warmup 2 --out matched_controls_large.json`, and `python -m experiments.matched_controls --products`
+- **Seeds:** `sparse_problem("convdiff", g, w)` with the seeds set in the script
+- **Used in:** Section 5.5 and the supplement's section on separating precision from nesting
+- **Contents:** the sparse hierarchy, F3R, and CAMPS-Apex in mixed precision and with every level in FP64, the hierarchy with logged checks and with fixed inner counts, and the time of one matrix product per precision
+- **Note:** run on an idle GPU. The product counts do not depend on the load, and the times do
+- **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
+
 ## Tuning grids (f3r.json)
 
 From `experiments/run_experiments.py`: `F3R_GRID` = m2 in {10,20,30} x m3 in {5,10} x sweeps in {2,4}; `HYBRID_GRID` = {(m3=5, mid_maxiter=15), (5,10), (8,10)}; `IRTOP_GRID` = m2 in {10,15,20} x m3 in {5,8}, sweeps=2; `HIER_GRID` = four configurations listed in the script. Each candidate is run once (1 warmup, 2 timed) and the fastest converged configuration is kept, identically for every method.

@@ -15,7 +15,7 @@ wrappers below. Every run ends with an independent FP64 residual check.
 
 Methods are timed in alternating order, so slow drift affects all of them.
 
-Usage: python -m experiments.matched_controls [--counts] [--cases 32:2,48:20] [--reps 15]
+Usage: python -m experiments.matched_controls [--counts | --products] [--main] [--cases 32:2,48:20] [--reps 15]
 """
 from __future__ import annotations
 
@@ -156,14 +156,44 @@ def rejected(res):
     return n + sum(rejected(c) for c in getattr(res, "child_results", []) or [])
 
 
+def product_times(dev, grids=(32, 48, 64, 96, 128), reps=30, batch=40):
+    """Time of one CSR product per storage format, in microseconds."""
+    out = []
+    for g in grids:
+        prob = sparse_problem("convdiff", g, dev, w=20.0, seed=400 + g)
+        ops = {t: I._sparse_op(prob, t, {}) for t in (F64, F32, F16)}
+        xs = {t: prob.x_star.to(t) for t in ops}
+        us = {t: [] for t in ops}
+        for i in range(reps + 5):
+            for t, op in ops.items():
+                torch.cuda.synchronize()
+                t0 = time.perf_counter()
+                for _ in range(batch):
+                    op.apply(xs[t])
+                torch.cuda.synchronize()
+                if i >= 5:
+                    us[t].append((time.perf_counter() - t0) / batch * 1e6)
+        out.append(dict(problem=prob.name, n=prob.n, product_us={str(t)[6:]: _quantiles(v) for t, v in us.items()}))
+        print(f"  {prob.name}: " + "  ".join(f"{str(t)[6:]} {st.median(v):.0f} us" for t, v in us.items()), flush=True)
+        del prob, ops, xs
+        torch.cuda.empty_cache()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--counts", action="store_true")
     ap.add_argument("--cases", default="32:2,32:20,32:100,48:20")
     ap.add_argument("--reps", type=int, default=15)
     ap.add_argument("--warmup", type=int, default=3)
+    ap.add_argument("--main", action="store_true", help="skip the logged and fixed variants")
+    ap.add_argument("--products", action="store_true", help="time single matrix products and stop")
+    ap.add_argument("--out", default="matched_controls.json")
     a = ap.parse_args()
     dev = torch.device("cuda")
+    if a.products:
+        save_results(os.path.join(results_dir(), "product_times.json"), "product_times", product_times(dev))
+        return
     records = []
     for case in a.cases.split(","):
         g, w = case.split(":")
@@ -184,6 +214,8 @@ def main():
             "f3r mixed": f3r(prob), "f3r fp64": f3r(prob, mixed=False),
             "apex mixed": apex(prob), "apex fp64": apex(prob, mixed=False),
         }
+        if a.main:
+            M = {k: m for k, m in M.items() if "logged" not in k and "fixed" not in k}
         print(f"\n{prob.name}: fixed counts (mid, leaf) = {fixed}, observed min/mean/max {spread}", flush=True)
         times = {k: [] for k in M}
         info = {}
@@ -214,6 +246,8 @@ def main():
                 solve(M[k], b)
                 torch.cuda.synchronize()
                 times[k].append((time.perf_counter() - t0) * 1e3)
+        del probe, M
+        torch.cuda.empty_cache()
         for k, x in info.items():
             if times[k]:
                 x["solve_ms"] = _quantiles(times[k])
@@ -224,7 +258,7 @@ def main():
                   f"fe {x['forward_error']:.1e} mv {x['matvecs']} its {x['inner_its']} viol {x['logged_violations']}/{x['logged_tests']} "
                   f"zero {x['guard_substitutions']} mem {x['peak_MiB']:.1f} {t}", flush=True)
     if not a.counts:
-        save_results(os.path.join(results_dir(), "matched_controls.json"), "matched_controls", records,
+        save_results(os.path.join(results_dir(), a.out), "matched_controls", records,
                      extra={"warmup": a.warmup, "reps": a.reps})
 
 
