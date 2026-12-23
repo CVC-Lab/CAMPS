@@ -13,9 +13,17 @@ drift from the true residual in finite precision, so this implementation
 recomputes r = b - A x in the node's precision at every restart, uses that for
 convergence decisions at restart boundaries, and reports BOTH the stopping
 residual estimate and an independently recomputed post-solve residual.
+
+Breakdown: with a variable preconditioner, h_{j+1,j} = 0 does not imply that the
+system is solved. Two different unit vectors can be mapped to the same nonzero
+z, and the projected matrix is then rank deficient although no direction is
+zero. The minimal residual is still well defined, but the coefficients are not
+unique, so such a cycle uses a rank-aware least-squares solution of minimum
+norm (:func:`_solve_projected`). Full-rank cycles use the triangular solve.
 """
 from __future__ import annotations
 
+import math
 from typing import Optional
 
 import torch
@@ -24,6 +32,24 @@ from .base_solvers import SolverNode
 from .operators import LinearOperator
 from .precision import colnorms, spec_of
 from .results import CorrectionResult, Status
+
+
+def _solve_projected(R: torch.Tensor, g: torch.Tensor):
+    """Minimize ||g - R y||_2 for the k x k upper triangular R of one cycle.
+
+    Returns (y, defect, deficient). A pivot at or below k * eps * max|r_ii|
+    marks R as numerically rank deficient. The minimum-norm solution is then
+    taken from an SVD with the same cutoff, and defect = ||g - R y||_2 is the
+    part of the residual that the triangular solve would have hidden."""
+    k = R.shape[0]
+    pivots = R.diagonal().abs()
+    cutoff = k * torch.finfo(R.dtype).eps
+    # nonfinite entries keep the triangular solve, so solve() reports FAILURE
+    if bool((pivots > cutoff * pivots.max()).all()) or not bool(torch.isfinite(R).all()):
+        y = torch.linalg.solve_triangular(R, g.unsqueeze(1), upper=True).squeeze(1)
+        return y, 0.0, False
+    y = torch.linalg.pinv(R, rtol=cutoff) @ g
+    return y, float(torch.linalg.vector_norm(g - R @ y)), True
 
 
 class FGMRESSolver(SolverNode):
@@ -54,6 +80,7 @@ class FGMRESSolver(SolverNode):
         self.device = op.device
         self.is_fixed = preconditioner.is_fixed if preconditioner is not None else True
         self.name = f"fgmres[{spec_of(self.dtype).name}]"
+        self.rank_deficient_cycles = 0
 
     def solve(self, rhs: torch.Tensor) -> CorrectionResult:
         self._check_rhs(rhs)
@@ -63,6 +90,7 @@ class FGMRESSolver(SolverNode):
         histories, statuses, pre_logs, hess_finals = [], [], [], []
         iters = 0
         failed = False
+        self.rank_deficient_cycles = 0
         for j in range(B.shape[1]):
             x, hist, it, st, plog, hess_final = self._solve_single(B[:, j])
             X[:, j] = x
@@ -91,6 +119,7 @@ class FGMRESSolver(SolverNode):
                 "stopping_residual_estimates": hess_finals,   # Hessenberg values
                 "recomputed_final_residual": final,            # true values
                 "preconditioner_log": pre_logs,
+                "rank_deficient_cycles": self.rank_deficient_cycles,
             },
         )
 
@@ -172,9 +201,11 @@ class FGMRESSolver(SolverNode):
                 hist.append(est)  # inexpensive estimate; may drift (paper §4.5)
                 if est <= target or float(hnext) == 0.0:
                     break
-            y = torch.linalg.solve_triangular(
-                H[:k, :k], g[:k].unsqueeze(1), upper=True
-            ).squeeze(1)
+            y, defect, deficient = _solve_projected(H[:k, :k], g[:k])
+            if deficient:
+                self.rank_deficient_cycles += 1
+                hess_final = math.hypot(hess_final, defect)
+                hist[-1] = hess_final
             x = x + Z[:, :k] @ y.to(self.dtype)  # solution in span{z_1..z_k}
         r = b - self.op.apply(x)
         rn = float(torch.linalg.vector_norm(r.to(acc)))
