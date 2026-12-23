@@ -1,0 +1,287 @@
+{
+ "experiment": "transport_ilu",
+ "environment": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "backend_flags": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false,
+   "cuda.matmul.allow_fp16_reduced_precision_reduction": false,
+   "cuda.matmul.allow_bf16_reduced_precision_reduction": false,
+   "float32_matmul_precision": "highest"
+  },
+  "driver": "610.47, 12227 MiB"
+ },
+ "records": [
+  {
+   "grid": 32,
+   "seed": 1,
+   "method": "ilu-gmres cpu",
+   "tries": [
+    {
+     "setup_ms": 74.79099999181926,
+     "solve_ms": 493.6840001028031,
+     "iterations": 76,
+     "fill": 0.5465793434633027,
+     "rel_res": 4.504258259233184e-11,
+     "drop": 0.4
+    },
+    {
+     "setup_ms": 123.13059996813536,
+     "solve_ms": 262.6138001214713,
+     "iterations": 41,
+     "fill": 1.001043757167431,
+     "rel_res": 3.911844964115277e-11,
+     "drop": 0.2
+    },
+    {
+     "setup_ms": 270.80029994249344,
+     "solve_ms": 194.71499999053776,
+     "iterations": 26,
+     "fill": 1.7646932339449541,
+     "rel_res": 1.7562850069895023e-11,
+     "drop": 0.1
+    },
+    {
+     "setup_ms": 520.6750000361353,
+     "solve_ms": 144.6010998915881,
+     "iterations": 19,
+     "fill": 2.3723794079701834,
+     "rel_res": 7.451588876013118e-12,
+     "drop": 0.05
+    },
+    {
+     "setup_ms": 1198.056299937889,
+     "solve_ms": 95.02450004220009,
+     "iterations": 11,
+     "fill": 5.032222082855505,
+     "rel_res": 2.456423962198021e-12,
+     "drop": 0.01
+    }
+   ],
+   "setup_ms": 123.13059996813536,
+   "solve_ms": 262.6138001214713,
+   "iterations": 41,
+   "fill": 1.001043757167431,
+   "rel_res": 3.911844964115277e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 32,
+   "seed": 2,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 116.80629989132285,
+   "solve_ms": 242.28590005077422,
+   "iterations": 40,
+   "fill": 1.011956171158257,
+   "rel_res": 4.1229057356764066e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 32,
+   "seed": 3,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 116.62610014900565,
+   "solve_ms": 255.30019984580576,
+   "iterations": 41,
+   "fill": 1.00596688646789,
+   "rel_res": 3.7495826391334625e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 48,
+   "seed": 1,
+   "method": "ilu-gmres cpu",
+   "tries": [
+    {
+     "setup_ms": 302.46759997680783,
+     "solve_ms": 1248.154800152406,
+     "iterations": 120,
+     "fill": 0.5258996212121212,
+     "rel_res": 4.5561453215999626e-11,
+     "drop": 0.4
+    },
+    {
+     "setup_ms": 552.9991001822054,
+     "solve_ms": 759.8702998366207,
+     "iterations": 57,
+     "fill": 1.142701757154882,
+     "rel_res": 4.5346992947544134e-11,
+     "drop": 0.2
+    },
+    {
+     "setup_ms": 1059.4144000206143,
+     "solve_ms": 542.8651999682188,
+     "iterations": 37,
+     "fill": 1.7845972748316499,
+     "rel_res": 3.1969089814028025e-11,
+     "drop": 0.1
+    },
+    {
+     "setup_ms": 3533.676899969578,
+     "solve_ms": 461.22649987228215,
+     "iterations": 27,
+     "fill": 2.590818339646465,
+     "rel_res": 9.353532298550769e-12,
+     "drop": 0.05
+    },
+    {
+     "setup_ms": 8733.328300062567,
+     "solve_ms": 311.42519996501505,
+     "iterations": 14,
+     "fill": 5.641037984006734,
+     "rel_res": 9.332583852073556e-12,
+     "drop": 0.01
+    }
+   ],
+   "setup_ms": 552.9991001822054,
+   "solve_ms": 759.8702998366207,
+   "iterations": 57,
+   "fill": 1.142701757154882,
+   "rel_res": 4.5346992947544134e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 48,
+   "seed": 2,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 485.7523001264781,
+   "solve_ms": 673.010699916631,
+   "iterations": 53,
+   "fill": 1.1572351115319865,
+   "rel_res": 3.751862757717023e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 48,
+   "seed": 3,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 521.7132000252604,
+   "solve_ms": 670.35589995794,
+   "iterations": 54,
+   "fill": 1.1632680976430976,
+   "rel_res": 4.4687566203803215e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 64,
+   "seed": 1,
+   "method": "ilu-gmres cpu",
+   "tries": [
+    {
+     "setup_ms": 786.471099825576,
+     "solve_ms": 3337.9243002273142,
+     "iterations": 164,
+     "fill": 0.5097137036906109,
+     "rel_res": 4.688431248767824e-11,
+     "drop": 0.4
+    },
+    {
+     "setup_ms": 1457.673099823296,
+     "solve_ms": 2118.8593001570553,
+     "iterations": 79,
+     "fill": 1.2630863793834841,
+     "rel_res": 1.0969798812844676e-11,
+     "drop": 0.2
+    },
+    {
+     "setup_ms": 2900.8002001792192,
+     "solve_ms": 1366.5765000041574,
+     "iterations": 52,
+     "fill": 1.7495398888221154,
+     "rel_res": 4.093978067589574e-11,
+     "drop": 0.1
+    },
+    {
+     "setup_ms": 17716.196099994704,
+     "solve_ms": 1324.234199943021,
+     "iterations": 34,
+     "fill": 2.704403147977941,
+     "rel_res": 3.7630261144181683e-11,
+     "drop": 0.05
+    },
+    {
+     "setup_ms": 37390.82219987176,
+     "solve_ms": 984.9187000654638,
+     "iterations": 19,
+     "fill": 5.983894451710973,
+     "rel_res": 6.561898356668031e-12,
+     "drop": 0.01
+    }
+   ],
+   "setup_ms": 1457.673099823296,
+   "solve_ms": 2118.8593001570553,
+   "iterations": 79,
+   "fill": 1.2630863793834841,
+   "rel_res": 1.0969798812844676e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 64,
+   "seed": 2,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 1495.1461998280138,
+   "solve_ms": 1921.6953001450747,
+   "iterations": 68,
+   "fill": 1.2733297909007353,
+   "rel_res": 4.865828590954065e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 64,
+   "seed": 3,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 1515.7131999731064,
+   "solve_ms": 1844.9473001528531,
+   "iterations": 69,
+   "fill": 1.2865846383625565,
+   "rel_res": 4.192987605157018e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 96,
+   "seed": 1,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 6371.678800089285,
+   "solve_ms": 10074.536700034514,
+   "iterations": 109,
+   "fill": 1.426564096648732,
+   "rel_res": 4.947068571344817e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 96,
+   "seed": 2,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 6412.440499989316,
+   "solve_ms": 9310.916399816051,
+   "iterations": 101,
+   "fill": 1.415335257132132,
+   "rel_res": 4.061847299509042e-11,
+   "drop": 0.2
+  },
+  {
+   "grid": 96,
+   "seed": 3,
+   "method": "ilu-gmres cpu",
+   "tries": null,
+   "setup_ms": 5675.561199896038,
+   "solve_ms": 9479.203399969265,
+   "iterations": 103,
+   "fill": 1.4178367820945945,
+   "rel_res": 4.1639140822507474e-11,
+   "drop": 0.2
+  }
+ ]
+}

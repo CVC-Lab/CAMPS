@@ -148,6 +148,21 @@ Install with `pip install -r requirements.txt` (CUDA build of torch required). `
 - **Note:** run on an idle GPU. The product counts do not depend on the load, and the times do
 - **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
 
+## `transport_steps.json`, `transport_grids.json`, `transport_ilu.json`
+
+- **Regenerate:** `python -m experiments.transport_drift --steps`, `python -m experiments.transport_drift --ilu`, and `python -m experiments.transport_drift --grids`, one after another on an idle machine
+- **Seeds:** 1, 2, 3 for the random coefficients of each case
+- **Used in:** the supplement's section on transport with uneven and drifting coefficients
+- **Contents:** ten implicit steps with an FP16 child that becomes unreliable, with every accept or reject decision compared with residuals of twice the precision of FP64, and grids from 32^3 to 128^3 at a fixed physical wind, with an ILU baseline on the CPU
+- **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
+
+## `approx_operator.json`, `darcy_mixed.json`
+
+- **Regenerate:** `python -m experiments.operator_checks --approx --darcy`
+- **Used in:** the supplement's sections on approximate operators and on mixed systems
+- **Contents:** the residual of a dense system solved with a low-rank approximation of its matrix next to its bound, and the flux error, pressure error, and mass imbalance of a mixed Darcy system. No timings
+- **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
+
 ## Tuning grids (f3r.json)
 
 From `experiments/run_experiments.py`: `F3R_GRID` = m2 in {10,20,30} x m3 in {5,10} x sweeps in {2,4}; `HYBRID_GRID` = {(m3=5, mid_maxiter=15), (5,10), (8,10)}; `IRTOP_GRID` = m2 in {10,15,20} x m3 in {5,8}, sweeps=2; `HIER_GRID` = four configurations listed in the script. Each candidate is run once (1 warmup, 2 timed) and the fastest converged configuration is kept, identically for every method.
