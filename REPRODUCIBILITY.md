@@ -130,6 +130,15 @@ Install with `pip install -r requirements.txt` (CUDA build of torch required). `
 - **Contents:** `cases`
 - **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU; driver None; CUDA None; torch 2.11.0+cu128; Python None; None; TF32 matmul False, fp16 reduced-precision reductions False, float32 matmul precision 'highest'
 
+## `recurrence_check.json`
+
+- **Regenerate:** `python -m experiments.recurrence_check`
+- **Seeds:** same problems and seeds as verify_recursion.json, whose constants it reads
+- **Used in:** the supplement's section on checking the recursive bounds
+- **Contents:** `runs`, one entry for each of the 57 configurations
+- **Note:** tests R' <= eta_hat R + f(g) on every attempt with true and computed residuals, and the leaf rounding constant on the solver's own inputs. No timings
+- **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
+
 ## Tuning grids (f3r.json)
 
 From `experiments/run_experiments.py`: `F3R_GRID` = m2 in {10,20,30} x m3 in {5,10} x sweeps in {2,4}; `HYBRID_GRID` = {(m3=5, mid_maxiter=15), (5,10), (8,10)}; `IRTOP_GRID` = m2 in {10,15,20} x m3 in {5,8}, sweeps=2; `HIER_GRID` = four configurations listed in the script. Each candidate is run once (1 warmup, 2 timed) and the fastest converged configuration is kept, identically for every method.
