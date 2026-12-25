@@ -1,0 +1,881 @@
+{
+ "experiment": "f3r_memory",
+ "environment": {
+  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "python": "3.11.9",
+  "backend_flags": {
+   "cuda.matmul.allow_tf32": false,
+   "cudnn.allow_tf32": false,
+   "cuda.matmul.allow_fp16_reduced_precision_reduction": false,
+   "cuda.matmul.allow_bf16_reduced_precision_reduction": false,
+   "float32_matmul_precision": "highest"
+  },
+  "driver": "610.47, 12227 MiB"
+ },
+ "records": [
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x2]]]",
+   "problem": "poisson3d-g48",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "stencil": "7pt Laplacian",
+    "spd": true,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.9077237986049478e-11,
+   "abs_residual": 1.239193795900424e-10,
+   "forward_error": 1.704435437136166e-11,
+   "backward_error_normwise": 6.116774181126922e-12,
+   "backward_error_componentwise": 1.4364910096334794e-10,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 2.470499835908413,
+    "q1": 2.154800109565258,
+    "q3": 4.041800042614341,
+    "iqr": 1.8869999330490828,
+    "mean": 2.8890333293626704,
+    "std": 0.8252554758736148,
+    "min": 2.154800109565258,
+    "max": 4.041800042614341,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 492.0419999398291,
+    "q1": 471.6086249682121,
+    "q3": 559.7770249587484,
+    "iqr": 88.16839999053627,
+    "mean": 507.9673699568957,
+    "std": 44.914146730572995,
+    "min": 459.3042000196874,
+    "max": 588.4205000475049,
+    "n": 10
+   },
+   "total_ms_median": 494.5124997757375,
+   "matvecs": {
+    "fp64": {
+     "matvec": 6,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 39,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 540,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 53968896,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 72.7998046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 72.791015625
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    6.495666703988299,
+    6.495666703988299,
+    0.0005946827842709342,
+    2.729126540046341e-07,
+    1.2391938453822733e-10,
+    1.239193795900424e-10
+   ],
+   "outer_restart": 30
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x2]]]",
+   "problem": "poisson3d-g48",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "stencil": "7pt Laplacian",
+    "spd": true,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.9077237986049478e-11,
+   "abs_residual": 1.239193795900424e-10,
+   "forward_error": 1.704435437136166e-11,
+   "backward_error_normwise": 6.116774181126922e-12,
+   "backward_error_componentwise": 1.4364910096334794e-10,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 0.5037998780608177,
+    "q1": 0.4578998778015375,
+    "q3": 0.5134998355060816,
+    "iqr": 0.05559995770454407,
+    "mean": 0.49173319712281227,
+    "std": 0.024249294365424192,
+    "min": 0.4578998778015375,
+    "max": 0.5134998355060816,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 499.6333500603214,
+    "q1": 485.1494250469841,
+    "q3": 532.4114998802543,
+    "iqr": 47.26207483327016,
+    "mean": 502.63589003589004,
+    "std": 25.83472662411837,
+    "min": 454.7794000245631,
+    "max": 538.8584001921117,
+    "n": 10
+   },
+   "total_ms_median": 500.1371499383822,
+   "matvecs": {
+    "fp64": {
+     "matvec": 6,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 39,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 540,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 18579456,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 39.0498046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 37.76904296875
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    6.495666703988299,
+    6.495666703988299,
+    0.0005946827842709342,
+    2.729126540046341e-07,
+    1.2391938453822733e-10,
+    1.239193795900424e-10
+   ],
+   "outer_restart": 10
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x2]]]",
+   "problem": "poisson3d-g48",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "stencil": "7pt Laplacian",
+    "spd": true,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.9077237986049478e-11,
+   "abs_residual": 1.239193795900424e-10,
+   "forward_error": 1.704435437136166e-11,
+   "backward_error_normwise": 6.116774181126922e-12,
+   "backward_error_componentwise": 1.4364910096334794e-10,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 0.4904000088572502,
+    "q1": 0.44029997661709785,
+    "q3": 0.5077999085187912,
+    "iqr": 0.06749993190169334,
+    "mean": 0.4794999646643798,
+    "std": 0.02861431371695183,
+    "min": 0.44029997661709785,
+    "max": 0.5077999085187912,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 515.3134000720456,
+    "q1": 476.50260000955313,
+    "q3": 551.8047749646939,
+    "iqr": 75.3021749551408,
+    "mean": 513.4018499869853,
+    "std": 32.25631730509615,
+    "min": 467.0231998898089,
+    "max": 556.0296000912786,
+    "n": 10
+   },
+   "total_ms_median": 515.8038000809029,
+   "matvecs": {
+    "fp64": {
+     "matvec": 6,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 39,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 540,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 9732096,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 30.6123046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 30.0693359375
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    6.495666703988299,
+    6.495666703988299,
+    0.0005946827842709342,
+    2.729126540046341e-07,
+    1.2391938453822733e-10,
+    1.239193795900424e-10
+   ],
+   "outer_restart": 5
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x2]]]",
+   "problem": "poisson3d-g48",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "stencil": "7pt Laplacian",
+    "spd": true,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.9077237986049478e-11,
+   "abs_residual": 1.239193795900424e-10,
+   "forward_error": 1.704435437136166e-11,
+   "backward_error_normwise": 6.116774181126922e-12,
+   "backward_error_componentwise": 1.4364910096334794e-10,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 0.9705000557005405,
+    "q1": 0.7798001170158386,
+    "q3": 0.9953000117093325,
+    "iqr": 0.21549989469349384,
+    "mean": 0.9152000614752372,
+    "std": 0.09627605508541803,
+    "min": 0.7798001170158386,
+    "max": 0.9953000117093325,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 523.5309499548748,
+    "q1": 505.01337507739663,
+    "q3": 537.6226250082254,
+    "iqr": 32.60924993082881,
+    "mean": 519.300980004482,
+    "std": 25.500841044293402,
+    "min": 462.97200000844896,
+    "max": 557.3359001427889,
+    "n": 10
+   },
+   "total_ms_median": 524.5014500105754,
+   "matvecs": {
+    "fp64": {
+     "matvec": 6,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 39,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 540,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 6193152,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 27.2373046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 27.6435546875
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    6.495666703988299,
+    6.495666703988299,
+    0.0005946827842709342,
+    2.729126540046341e-07,
+    1.2391938453822733e-10,
+    1.239193795900424e-10
+   ],
+   "outer_restart": 3
+  },
+  {
+   "method": "IR64<-32[FGMRES32^10[cast32<-16[FGMRES16^5[Rich16x2]]]]",
+   "problem": "poisson3d-g48",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "stencil": "7pt Laplacian",
+    "spd": true,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 2.8961169615332325e-11,
+   "abs_residual": 1.881221051788718e-10,
+   "forward_error": 2.7009764174570033e-11,
+   "backward_error_normwise": 9.486681077489152e-12,
+   "backward_error_componentwise": 2.2892209844038122e-10,
+   "outer_iterations": 3,
+   "setup_ms": {
+    "median": 0.8494998328387737,
+    "q1": 0.8441000245511532,
+    "q3": 1.0571000166237354,
+    "iqr": 0.21299999207258224,
+    "mean": 0.9168999580045541,
+    "std": 0.09916091908274541,
+    "min": 0.8441000245511532,
+    "max": 1.0571000166237354,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 475.17849993892014,
+    "q1": 465.5881500802934,
+    "q3": 511.17769989650697,
+    "iqr": 45.58954981621355,
+    "mean": 488.0172000033781,
+    "std": 29.987819919509153,
+    "min": 450.6485001184046,
+    "max": 552.4858001153916,
+    "n": 10
+   },
+   "total_ms_median": 476.0279997717589,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 39,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 540,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "work64": 3538944,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 24.7060546875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 20.89697265625
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "plain-IR-topped F3R body: no FP64 Krylov basis; contract supervision at the top precision edge only",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 3,
+     "accepted": 3,
+     "rejected": 0,
+     "eta_hat_median": 0.0004733726574135724,
+     "eta_hat_max": 0.0006663609695013492,
+     "eta_hat_min": 9.181283057343717e-05
+    }
+   },
+   "outer_residual_history": [
+    6.495666703988299,
+    0.0005963855465547948,
+    2.82312611015689e-07,
+    1.881221051788718e-10
+   ],
+   "outer_restart": null
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x4]]]",
+   "problem": "convdiff3d-g48-w20",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "wind": 20.0,
+    "spd": false,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 8.090170740544763e-15,
+   "abs_residual": 2.702591066666834e-13,
+   "forward_error": 1.145954414041313e-14,
+   "backward_error_normwise": 9.889349555553981e-15,
+   "backward_error_componentwise": 1.9395396085399556e-13,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 2.1695999894291162,
+    "q1": 2.105899853631854,
+    "q3": 2.2487000096589327,
+    "iqr": 0.14280015602707863,
+    "mean": 2.174733284239968,
+    "std": 0.0584108105122721,
+    "min": 2.105899853631854,
+    "max": 2.2487000096589327,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 343.1982499314472,
+    "q1": 330.10824996745214,
+    "q3": 357.7818750636652,
+    "iqr": 27.673625096213073,
+    "mean": 344.40813998226076,
+    "std": 12.685464741702436,
+    "min": 327.93890009634197,
+    "max": 361.0078999772668,
+    "n": 10
+   },
+   "total_ms_median": 345.3678499208763,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 560,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 53968896,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 72.7998046875,
+    "measured_resident_MiB": 0.4052734375,
+    "measured_solve_peak_MiB": 72.58251953125
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    33.40585944771854,
+    33.40585944771854,
+    2.3983844476964345e-06,
+    2.703265845063413e-13,
+    2.702591066666834e-13
+   ],
+   "outer_restart": 30
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x4]]]",
+   "problem": "convdiff3d-g48-w20",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "wind": 20.0,
+    "spd": false,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 8.090170740544763e-15,
+   "abs_residual": 2.702591066666834e-13,
+   "forward_error": 1.145954414041313e-14,
+   "backward_error_normwise": 9.889349555553981e-15,
+   "backward_error_componentwise": 1.9395396085399556e-13,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 0.5689000245183706,
+    "q1": 0.5368001293390989,
+    "q3": 0.8107998874038458,
+    "iqr": 0.27399975806474686,
+    "mean": 0.6388333470871052,
+    "std": 0.12230281833496166,
+    "min": 0.5368001293390989,
+    "max": 0.8107998874038458,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 340.3650999534875,
+    "q1": 325.3971248632297,
+    "q3": 355.89264990994707,
+    "iqr": 30.495525046717376,
+    "mean": 341.90598994027823,
+    "std": 17.407824387827496,
+    "min": 315.6063000205904,
+    "max": 372.7251999080181,
+    "n": 10
+   },
+   "total_ms_median": 340.9339999780059,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 560,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 18579456,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 39.0498046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 37.560546875
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    33.40585944771854,
+    33.40585944771854,
+    2.3983844476964345e-06,
+    2.703265845063413e-13,
+    2.702591066666834e-13
+   ],
+   "outer_restart": 10
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x4]]]",
+   "problem": "convdiff3d-g48-w20",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "wind": 20.0,
+    "spd": false,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 8.090170740544763e-15,
+   "abs_residual": 2.702591066666834e-13,
+   "forward_error": 1.145954414041313e-14,
+   "backward_error_normwise": 9.889349555553981e-15,
+   "backward_error_componentwise": 1.9395396085399556e-13,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 0.5407999269664288,
+    "q1": 0.5335998721420765,
+    "q3": 0.6067999638617039,
+    "iqr": 0.07320009171962738,
+    "mean": 0.5603999209900697,
+    "std": 0.03294119185493583,
+    "min": 0.5335998721420765,
+    "max": 0.6067999638617039,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 319.45445004384965,
+    "q1": 304.89645001944155,
+    "q3": 332.068300107494,
+    "iqr": 27.17185008805245,
+    "mean": 321.2002700427547,
+    "std": 17.38064305991822,
+    "min": 297.13710001669824,
+    "max": 358.1789000891149,
+    "n": 10
+   },
+   "total_ms_median": 319.9952499708161,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 560,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 9732096,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 30.6123046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 29.91357421875
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    33.40585944771854,
+    33.40585944771854,
+    2.3983844476964345e-06,
+    2.703265845063413e-13,
+    2.702591066666834e-13
+   ],
+   "outer_restart": 5
+  },
+  {
+   "method": "F3R: FGMRES64[FGMRES32^10[FGMRES16^5[Rich16x4]]]",
+   "problem": "convdiff3d-g48-w20",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "wind": 20.0,
+    "spd": false,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 8.090170740544763e-15,
+   "abs_residual": 2.702591066666834e-13,
+   "forward_error": 1.145954414041313e-14,
+   "backward_error_normwise": 9.889349555553981e-15,
+   "backward_error_componentwise": 1.9395396085399556e-13,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 0.46529993414878845,
+    "q1": 0.4105998668819666,
+    "q3": 0.4687998443841934,
+    "iqr": 0.05819997750222683,
+    "mean": 0.44823321513831615,
+    "std": 0.026649127798757187,
+    "min": 0.4105998668819666,
+    "max": 0.4687998443841934,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 329.53829993493855,
+    "q1": 319.5056499680504,
+    "q3": 351.0129749774933,
+    "iqr": 31.507325009442866,
+    "mean": 332.98654998652637,
+    "std": 15.34266620550014,
+    "min": 312.0251998770982,
+    "max": 355.64989992417395,
+    "n": 10
+   },
+   "total_ms_median": 330.00359986908734,
+   "matvecs": {
+    "fp64": {
+     "matvec": 5,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 560,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "basis64": 6193152,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 27.2373046875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 26.23583984375
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "structural F3R reimplementation in this harness; fixed inner budgets, outermost-only convergence checks, plain-cast boundaries",
+   "adapter_levels": {},
+   "outer_residual_history": [
+    33.40585944771854,
+    33.40585944771854,
+    2.3983844476964345e-06,
+    2.703265845063413e-13,
+    2.702591066666834e-13
+   ],
+   "outer_restart": 3
+  },
+  {
+   "method": "IR64<-32[FGMRES32^10[cast32<-16[FGMRES16^5[Rich16x2]]]]",
+   "problem": "convdiff3d-g48-w20",
+   "n": 110592,
+   "problem_meta": {
+    "grid": 48,
+    "wind": 20.0,
+    "spd": false,
+    "nnz": 760320
+   },
+   "tol": 1e-10,
+   "n_rhs": 1,
+   "status": "success",
+   "converged": true,
+   "rel_residual": 1.3544428223589352e-13,
+   "abs_residual": 4.52463265536938e-12,
+   "forward_error": 1.5017530320909428e-13,
+   "backward_error_normwise": 1.3610043217564355e-13,
+   "backward_error_componentwise": 4.89090469654251e-12,
+   "outer_iterations": 2,
+   "setup_ms": {
+    "median": 1.436999998986721,
+    "q1": 0.9010001085698605,
+    "q3": 1.925499876961112,
+    "iqr": 1.0244997683912516,
+    "mean": 1.4211666615058978,
+    "std": 0.4184000994186213,
+    "min": 0.9010001085698605,
+    "max": 1.925499876961112,
+    "n": 3
+   },
+   "solve_ms": {
+    "median": 314.764550072141,
+    "q1": 299.24180009402335,
+    "q3": 331.17965003475547,
+    "iqr": 31.93784994073212,
+    "mean": 315.2326100273058,
+    "std": 15.220154843959298,
+    "min": 295.46190006658435,
+    "max": 337.82600006088614,
+    "n": 10
+   },
+   "total_ms_median": 316.2015500711277,
+   "matvecs": {
+    "fp64": {
+     "matvec": 4,
+     "matmat_cols": 0
+    },
+    "fp32": {
+     "matvec": 26,
+     "matmat_cols": 0
+    },
+    "fp16": {
+     "matvec": 360,
+     "matmat_cols": 0
+    }
+   },
+   "memory": {
+    "analytic_bytes": {
+     "A64 vals": 6082560,
+     "A32 vals": 3041280,
+     "A16 vals": 1520640,
+     "work64": 3538944,
+     "basis32": 9289728,
+     "basis16": 2433024
+    },
+    "analytic_total_MiB": 24.7060546875,
+    "measured_resident_MiB": 0.0,
+    "measured_solve_peak_MiB": 20.42333984375
+   },
+   "warmup": 3,
+   "reps": 10,
+   "setup_reps": 3,
+   "notes": "plain-IR-topped F3R body: no FP64 Krylov basis; contract supervision at the top precision edge only",
+   "adapter_levels": {
+    "depth0": {
+     "applications": 1,
+     "corrections": 2,
+     "accepted": 2,
+     "rejected": 0,
+     "eta_hat_median": 4.365635564488156e-07,
+     "eta_hat_max": 6.713899957254539e-07,
+     "eta_hat_min": 2.0173711717217732e-07
+    }
+   },
+   "outer_residual_history": [
+    33.40585944771854,
+    2.2428359831808866e-05,
+    4.52463265536938e-12
+   ],
+   "outer_restart": null
+  }
+ ]
+}

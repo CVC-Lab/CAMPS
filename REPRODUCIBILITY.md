@@ -156,6 +156,15 @@ Install with `pip install -r requirements.txt` (CUDA build of torch required). `
 - **Contents:** ten implicit steps with an FP16 child that becomes unreliable, with every accept or reject decision compared with residuals of twice the precision of FP64, and grids from 32^3 to 128^3 at a fixed physical wind, with an ILU baseline on the CPU
 - **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
 
+## `tuned_small.json`, `tuned_large.json`, `tuned_huge.json`, `tuned_transport.json`, `tuned_restart_one.json`, `f3r_memory.json`
+
+- **Regenerate:** `python -m experiments.tuned_baselines --small`, and the same with `--large`, `--huge`, `--transport`, `--restart-one`, and `--f3r-memory`, one after another on an idle GPU
+- **Seeds:** those of `matched_controls.py` and `transport_drift.py`
+- **Used in:** Sections 5.5 and 5.6, and the supplement's sections on GMRES with a tuned restart length and on F3R
+- **Contents:** GMRES in FP64 with several restart lengths against the sparse hierarchy, F3R, and CAMPS-Apex, on grids up to 256^3, and the peak memory of F3R against the restart length of its outer FGMRES
+- **Note:** all but `f3r_memory.json` store each Krylov vector contiguously (`contiguous_basis = True`). The other result files use the default row layout. The `--huge` run needs about 10 GiB of GPU memory
+- **Environment:** NVIDIA GeForce RTX 5070 Ti Laptop GPU, torch 2.11.0+cu128
+
 ## `approx_operator.json`, `darcy_mixed.json`
 
 - **Regenerate:** `python -m experiments.operator_checks --approx --darcy`
