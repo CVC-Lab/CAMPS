@@ -56,6 +56,11 @@ class FGMRESSolver(SolverNode):
     # An FGMRES node with a variable preconditioner is itself variable from an
     # enclosing solver's viewpoint (its applications depend on the child's
     # stopping paths).
+    # Krylov vectors are the columns of an (n, m+1) array. False stores the array
+    # by rows, as in the tables of the paper. True stores each vector contiguously,
+    # which is faster on large grids. The iterates are the same.
+    contiguous_basis = False
+
     def __init__(
         self,
         op: LinearOperator,
@@ -81,6 +86,11 @@ class FGMRESSolver(SolverNode):
         self.is_fixed = preconditioner.is_fixed if preconditioner is not None else True
         self.name = f"fgmres[{spec_of(self.dtype).name}]"
         self.rank_deficient_cycles = 0
+
+    def _basis(self, n: int, k: int, device) -> torch.Tensor:
+        if self.contiguous_basis:
+            return torch.zeros(k, n, dtype=self.dtype, device=device).T
+        return torch.zeros(n, k, dtype=self.dtype, device=device)
 
     def solve(self, rhs: torch.Tensor) -> CorrectionResult:
         self._check_rhs(rhs)
@@ -143,8 +153,8 @@ class FGMRESSolver(SolverNode):
             if beta <= target:
                 return x, hist, total, "converged", pre_log, hess_final
             m = min(self.restart, self.maxiter - total)
-            V = torch.zeros(n, m + 1, dtype=self.dtype, device=b.device)
-            Z = torch.zeros(n, m, dtype=self.dtype, device=b.device)  # stored z_j
+            V = self._basis(n, m + 1, b.device)
+            Z = self._basis(n, m, b.device)  # stored z_j
             H = torch.zeros(m + 1, m, dtype=acc, device=b.device)
             cs = torch.zeros(m, dtype=acc, device=b.device)
             sn = torch.zeros(m, dtype=acc, device=b.device)

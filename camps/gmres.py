@@ -26,6 +26,11 @@ from .results import CorrectionResult, Status
 class GMRESSolver(SolverNode):
     is_fixed = True
 
+    # Krylov vectors are the columns of an (n, m+1) array. False stores the array
+    # by rows, as in the tables of the paper. True stores each vector contiguously,
+    # which is faster on large grids. The iterates are the same.
+    contiguous_basis = False
+
     def __init__(
         self,
         op: LinearOperator,
@@ -58,6 +63,11 @@ class GMRESSolver(SolverNode):
 
     def _apply_pre(self, v: torch.Tensor) -> torch.Tensor:
         return v if self.pre is None else self.pre.solve(v).correction
+
+    def _basis(self, n: int, k: int, device) -> torch.Tensor:
+        if self.contiguous_basis:
+            return torch.zeros(k, n, dtype=self.dtype, device=device).T
+        return torch.zeros(n, k, dtype=self.dtype, device=device)
 
     def solve(self, rhs: torch.Tensor) -> CorrectionResult:
         self._check_rhs(rhs)
@@ -104,7 +114,7 @@ class GMRESSolver(SolverNode):
             if beta <= target:
                 return x, hist, total, "converged"
             m = min(self.restart, self.maxiter - total)
-            V = torch.zeros(n, m + 1, dtype=self.dtype, device=b.device)
+            V = self._basis(n, m + 1, b.device)
             H = torch.zeros(m + 1, m, dtype=acc, device=b.device)
             cs = torch.zeros(m, dtype=acc, device=b.device)
             sn = torch.zeros(m, dtype=acc, device=b.device)
